@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>QR Code Generator</title>
+
+    <!-- QRCode JS Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0f172a;
+            font-family: Arial, sans-serif;
+        }
+
+        .box {
+            background: #020617;
+            padding: 25px;
+            border-radius: 12px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.7);
+        }
+
+        h2 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+        }
+
+        button {
+            margin-top: 12px;
+            width: 100%;
+            padding: 10px;
+            background: #22c55e;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        #downloadBtn {
+            display: none;
+            background: #38bdf8;
+        }
+
+        #qrcode {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>QR Generator</h2>
+
+    <input type="text" id="text" placeholder="Text / Link टाका">
+
+    <button onclick="generateQR()">Generate QR</button>
+    <button id="downloadBtn" onclick="downloadQR()">Download QR</button>
+
+    <div id="qrcode"></div>
+</div>
+
+<script>
+    let qr;
+
+    function generateQR() {
+        let qrBox = document.getElementById("qrcode");
+        qrBox.innerHTML = "";
+
+        let text = document.getElementById("text").value;
+
+        if (text === "") {
+            alert("कृपया text टाका");
+            return;
+        }
+
+        qr = new QRCode(qrBox, {
+            text: text,
+            width: 180,
+            height: 180
+        });
+
+        document.getElementById("downloadBtn").style.display = "block";
+    }
+
+    function downloadQR() {
+        let img = document.querySelector("#qrcode img");
+        let canvas = document.querySelector("#qrcode canvas");
+
+        let url = img ? img.src : canvas.toDataURL();
+
+        let a = document.createElement("a");
+        a.href = url;
+        a.download = "qrcode.png";
+        a.click();
+    }
+</script>
+
+</body>
+</html>
